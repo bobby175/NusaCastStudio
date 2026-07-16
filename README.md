@@ -6,7 +6,7 @@
 
 ## Unduh
 
-Unduh installer Windows dan APK Android dari halaman [Latest Release](https://github.com/bobby175/NusaCastStudio/releases/latest).
+Unduh installer Windows dan APK Android dari halaman [NusaCast Studio Beta 1](https://github.com/bobby175/NusaCastStudio/releases/tag/v1.8.0-beta.1).
 
 | Aplikasi | Versi Beta | File |
 | --- | --- | --- |
@@ -150,4 +150,3 @@ Get-FileHash .\nusacast-mobile-v3.10-beta1-debug.apk -Algorithm SHA256
 
 **NusaCast Studio — BETA by Buby**  
 Instagram: [@bub.by__](https://www.instagram.com/bub.by__/)
-
