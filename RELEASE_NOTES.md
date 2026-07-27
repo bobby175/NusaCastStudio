@@ -1,30 +1,31 @@
-# NusaCast Studio Beta 1
+# NusaCast Studio v1.8.1 Beta
 
-Rilis gabungan pertama NusaCast Studio untuk Windows dan Android.
+Pembaruan Beta gabungan untuk NusaCast Studio Windows dan NusaCast Live Android. Nomor versi kedua aplikasi sekarang disamakan.
 
 ## Versi
 
-- Windows: `1.8.0-beta.1`
-- Android: `3.10.0-beta.1` (`versionCode 20`)
+- Windows: `1.8.1-beta`
+- Android: `1.8.1-beta` (`versionCode 21`)
 
 ## Isi rilis
 
-- `NusaCast-Studio-Beta-Setup.exe` — installer Windows 10/11 x64.
-- `nusacast-mobile-v3.10-beta1-debug.apk` — APK Android 6.0+ untuk pengujian/sideload.
+- `NusaCast-Studio-v1.8.1-beta-Setup.exe` — installer Windows 10/11 x64.
+- `NusaCast-Live-v1.8.1-beta.apk` — APK Android 7.0+ untuk pengujian/sideload.
 
 ## Sorotan
 
-- Aplikasi Windows dengan dashboard native, MediaMTX, preview RTMP/WebRTC, QR output, recording, restream, network stability, Tailscale, dan integrasi OBS Virtual Camera.
-- Aplikasi Android sebagai kamera/layar RTMP atau server Node Media Server.
-- Pengaturan kamera Android untuk resolusi, FPS, bitrate, orientasi, exposure, watermark, dan auto-record.
-- Scan QR terfokus serta dukungan QR dari galeri.
-- Identitas rilis Beta pada Windows dan metadata versi Beta pada Android.
+- Windows: dashboard native, MediaMTX, preview RTMP/WebRTC, QR output yang dapat diperbesar, recording dengan folder pilihan, restream, network stability, Tailscale, dan integrasi OBS Virtual Camera.
+- Android: UI kamera baru, kamera depan/belakang, screen share, multi-stream hingga empat tujuan RTMP tersimpan, serta reconnect dan adaptive bitrate.
+- Android: resolusi, FPS, bitrate, orientasi output, audio, exposure, watermark adaptif, recording manual, dan auto-record.
+- Scan QR langsung dari preview utama; QR RTMP memulai live dan QR dashboard dibuka di dalam aplikasi.
+- Dashboard Android mendukung portrait, landscape, fullscreen halaman, dan fullscreen video/WebRTC.
+- Perbaikan orientasi encoder, rasio preview sebelum/saat live, stabilitas RTMP, serta crash saat membuka pengaturan dan memindai QR.
 
 ## SHA-256
 
 ```text
-45A4188B918BEE49A23B0F6801E9D60A3A4089240B834D4FBD69B872E8FB6BB4  NusaCast-Studio-Beta-Setup.exe
-1B5383CF6A32EDC4EFB6CCF0CD18CE73DDB16C381729744B264AA16AD189DB06  nusacast-mobile-v3.10-beta1-debug.apk
+30E5681E29E9A20FB04442A3234C27E31AA758084ED2B29E4B76B541C2E5AD39  NusaCast-Studio-v1.8.1-beta-Setup.exe
+2F9D49D47A9E5CBBCFADC9DEAAC3C71A1CB15F065DD7578D7B24E2C73A9E1843  NusaCast-Live-v1.8.1-beta.apk
 ```
 
 ## Perhatian

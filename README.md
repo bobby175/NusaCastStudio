@@ -1,17 +1,17 @@
 # NusaCast Studio
 
-**NusaCast Studio** adalah paket live-streaming untuk Windows dan Android. Versi Windows berfungsi sebagai server RTMP dan dashboard produksi, sedangkan NusaCast Mobile dapat menjadi kamera RTMP, berbagi layar, memindai QR, atau menjalankan server langsung dari perangkat Android.
+**NusaCast Studio** adalah paket live-streaming untuk Windows dan Android. Versi Windows berfungsi sebagai server RTMP dan dashboard produksi, sedangkan NusaCast Live dapat menjadi kamera atau sumber layar RTMP, melakukan multi-stream, memindai QR, dan membuka dashboard langsung dari Android.
 
 > Status: **Beta**. Gunakan untuk pengujian terlebih dahulu sebelum produksi penting.
 
 ## Unduh
 
-Unduh installer Windows dan APK Android dari halaman [NusaCast Studio Beta 1](https://github.com/bobby175/NusaCastStudio/releases/tag/v1.8.0-beta.1).
+Unduh installer Windows dan APK Android dari halaman [NusaCast Studio v1.8.1 Beta](https://github.com/bobby175/NusaCastStudio/releases/tag/v1.8.1-beta).
 
-| Aplikasi | Versi Beta | File |
+| Aplikasi | Versi | File |
 | --- | --- | --- |
-| NusaCast Studio Windows | `1.8.0-beta.1` | `NusaCast-Studio-Beta-Setup.exe` |
-| NusaCast Mobile Android | `3.10.0-beta.1` | `nusacast-mobile-v3.10-beta1-debug.apk` |
+| NusaCast Studio Windows | `1.8.1-beta` | `NusaCast-Studio-v1.8.1-beta-Setup.exe` |
+| NusaCast Live Android | `1.8.1-beta` (`versionCode 21`) | `NusaCast-Live-v1.8.1-beta.apk` |
 
 ## Fitur utama
 
@@ -27,28 +27,29 @@ Unduh installer Windows dan APK Android dari halaman [NusaCast Studio Beta 1](ht
 
 ### Android
 
-- Kamera depan/belakang dengan pilihan resolusi, FPS, bitrate, portrait, dan landscape.
-- Streaming kamera atau layar Android ke URL RTMP.
-- Auto-record saat live, pengaturan exposure/cahaya, serta watermark yang dapat diaktifkan atau dimatikan.
-- Pemindai QR dengan area fokus dan dukungan membaca QR dari galeri.
-- QR berisi URL RTMP dapat langsung digunakan untuk live; QR dashboard dapat langsung dibuka.
-- Mode server berbasis Node Media Server beserta dashboard lokal.
+- Kamera depan/belakang dengan preview yang mempertahankan rasio gambar sebelum dan saat live.
+- Multi-stream hingga empat tujuan RTMP tersimpan menggunakan satu encoder.
+- Pilihan resolusi, FPS, bitrate, portrait/landscape, sumber audio, stereo, dan adaptive bitrate.
+- Streaming kamera atau layar Android, auto-reconnect, recording manual, dan auto-record saat live.
+- Pengaturan exposure/cahaya serta watermark adaptif yang dapat diaktifkan atau dimatikan.
+- Pemindaian QR langsung dari preview kamera: QR RTMP memulai live dan QR HTTP/HTTPS membuka dashboard.
+- Dashboard internal mendukung portrait, landscape paksa, fullscreen halaman, serta fullscreen video/WebRTC.
 - Pengaturan tersimpan otomatis.
 
 ## Instalasi
 
 ### Windows 10/11 64-bit
 
-1. Unduh `NusaCast-Studio-Beta-Setup.exe` dari Releases.
+1. Unduh `NusaCast-Studio-v1.8.1-beta-Setup.exe` dari Releases.
 2. Jalankan installer dan pilih folder instalasi.
 3. Izinkan NusaCast Studio pada Windows Firewall untuk jaringan yang digunakan.
 4. Buka aplikasi, aktifkan server, lalu gunakan alamat RTMP dan output yang tampil pada dashboard.
 
 Karena build Beta belum memakai sertifikat code-signing publik, Windows SmartScreen mungkin menampilkan peringatan. Pastikan file berasal dari repository ini dan cocokkan checksum SHA-256 pada catatan rilis.
 
-### Android 6.0 atau lebih baru
+### Android 7.0 atau lebih baru
 
-1. Unduh `nusacast-mobile-v3.10-beta1-debug.apk` dari Releases.
+1. Unduh `NusaCast-Live-v1.8.1-beta.apk` dari Releases.
 2. Izinkan instalasi aplikasi dari sumber ini pada pengaturan Android, lalu pasang APK.
 3. Berikan izin kamera dan mikrofon ketika diminta.
 4. Masukkan URL RTMP secara manual atau gunakan tombol Scan QR.
@@ -115,7 +116,6 @@ rtmp://100.80.10.20:1935/live/hp
 | `8888/TCP` | HTTP | Output HLS |
 | `8889/TCP` | HTTP | WebRTC signaling/preview |
 | `8189/UDP` | WebRTC/ICE | Media WebRTC |
-| `8000/TCP` | HTTP | Dashboard pada mode server Android |
 
 ## Pemecahan masalah singkat
 
@@ -125,18 +125,18 @@ rtmp://100.80.10.20:1935/live/hp
 - **Android gagal memasang update:** hapus build lama jika signature-nya berbeda, lalu pasang APK Beta terbaru.
 - **Tailscale tidak tersambung:** pastikan kedua perangkat online pada tailnet yang sama dan aturan ACL mengizinkan koneksi.
 
-## Integritas file Beta 1
+## Integritas file v1.8.1 Beta
 
 ```text
-45A4188B918BEE49A23B0F6801E9D60A3A4089240B834D4FBD69B872E8FB6BB4  NusaCast-Studio-Beta-Setup.exe
-1B5383CF6A32EDC4EFB6CCF0CD18CE73DDB16C381729744B264AA16AD189DB06  nusacast-mobile-v3.10-beta1-debug.apk
+30E5681E29E9A20FB04442A3234C27E31AA758084ED2B29E4B76B541C2E5AD39  NusaCast-Studio-v1.8.1-beta-Setup.exe
+2F9D49D47A9E5CBBCFADC9DEAAC3C71A1CB15F065DD7578D7B24E2C73A9E1843  NusaCast-Live-v1.8.1-beta.apk
 ```
 
 Verifikasi di PowerShell:
 
 ```powershell
-Get-FileHash .\NusaCast-Studio-Beta-Setup.exe -Algorithm SHA256
-Get-FileHash .\nusacast-mobile-v3.10-beta1-debug.apk -Algorithm SHA256
+Get-FileHash .\NusaCast-Studio-v1.8.1-beta-Setup.exe -Algorithm SHA256
+Get-FileHash .\NusaCast-Live-v1.8.1-beta.apk -Algorithm SHA256
 ```
 
 ## Catatan Beta dan keamanan
