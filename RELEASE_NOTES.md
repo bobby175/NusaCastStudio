@@ -17,20 +17,11 @@ Rilis ini menggantikan `v1.8.1-beta` yang sebelumnya dipublikasikan di GitHub.
 
 ### Android
 
-- Setelan sekarang menggunakan draf dan tidak lagi tersimpan diam-diam.
-- Saat keluar dengan perubahan, tersedia pilihan **Simpan**, **Buang**, atau
-  **Tetap edit**.
-- Setelah tombol **Simpan** ditekan, dialog perubahan tidak muncul kembali.
-- Exposure kamera dipulihkan ketika perubahan dibuang.
-- Konfirmasi hapus tujuan RTMP memiliki tampilan baru, menampilkan nama tujuan,
-  dan menjelaskan bahwa penghapusan diterapkan saat setelan disimpan.
+- Perbaikan bug pengaturan .
+- Penambahan notifikasi **simpan/batal** jika tidak sengaja menekan tombol kembali
 
 ### Windows
-
-- Sinkronisasi audio screen share diperketat agar suara tidak tertinggal dari
-  video WebRTC.
-- Prebuffer audio diturunkan ke sekitar 90 ms dan batas jitter RTSP ke 50 ms.
-- Antrean audio dibatasi agar delay tidak terus bertambah saat sesi berjalan.
+- Penambahan Support Audio.
 
 ## Perubahan kumulatif sejak v1.8.1 Beta
 
