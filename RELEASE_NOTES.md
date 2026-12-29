@@ -1,64 +1,48 @@
-# NusaCast Studio v1.8.7 Beta
+# NusaCast Studio v1.8.8 Beta
 
-Pembaruan gabungan NusaCast Studio, NusaCast Lite, dan NusaCast Live Android.
-Rilis ini menyatukan identitas publisher menjadi **A.M. Digital Media** serta
-membawa perbaikan koneksi USB dan preview Android terbaru.
+Pembaruan besar untuk **NusaCast Studio**, **NusaCast Lite**, dan **NusaCast Live Android** oleh **A.M. Digital Media**.
+Rilis ini menghadirkan desain ulang konsol broadcast yang lebih profesional & ringan, fitur **Cek Update** langsung dari dalam aplikasi (Desktop & Android), serta peningkatan kamera dan screen share Android.
 
 ## Versi
 
-- Windows Studio: `1.8.7-beta`
-- Android: `1.8.7-beta` (`versionCode 27`)
-- Windows Lite: tetap `1.0.0-beta`
+- Windows Studio: `1.8.8-beta`
+- Android: `1.8.8-beta` (`versionCode 28`)
+- Windows Lite: `1.0.2-beta`
 
 ## Isi release
 
-- `NusaCast-Studio-v1.8.7-beta-Setup.exe` - installer Windows 10/11 x64.
-- `NusaCast-Live-v1.8.7-beta.apk` - APK Android 7.0+ untuk sideload.
-- `NusaCast-Lite-Setup.exe` - installer NusaCast Lite, versi tetap.
+- `NusaCast-Studio-v1.8.8-beta-Setup.exe` - installer Windows 10/11 x64.
+- `NusaCast-Live-v1.8.8-beta.apk` - APK Android 7.0+ untuk sideload.
+- `NusaCast-Lite-Setup.exe` - installer NusaCast Lite Windows 10/11 x64 (`1.0.2-beta`).
 
-## Perubahan dari v1.8.6 Beta
+## Perubahan dari v1.8.7 Beta
 
-### Branding
+### Cek Update Terintegrasi (Desktop & Android)
 
-- Nama publisher pada aplikasi, executable, dan installer diseragamkan menjadi
-  **A.M. Digital Media**.
-- Dashboard Studio, Lite, aktivasi lisensi, dan admin generator key menggunakan
-  identitas publisher yang sama.
-- Header NusaCast Live menampilkan `by A.M. Digital Media` dengan warna aksen
-  logo, sementara informasi versi dipindahkan ke bagian paling bawah Setelan.
+- **NusaCast Studio & Lite**: tombol **Update** di header dengan pengecekan latar belakang senyap, tampilan perbandingan versi, ringkasan catatan rilis, serta unduhan & jalankan installer langsung dari dalam aplikasi desktop.
+- **NusaCast Live Android**: fitur **Cek Update** di Setelan dengan indikator titik halus saat update tersedia, pengunduh APK dengan progress bar, dan peluncuran installer Android otomatis lewat `FileProvider`.
 
-### Android
+### Redesign NusaCast Studio & Lite (Profesional & Ringan)
 
-- Preview kamera lokal dipasang ulang saat pipeline kamera direstart setelah
-  koneksi USB/RTMP terputus.
-- Preview kembali bergerak setelah reconnect tanpa mengganggu output RTMP.
-- Surface preview dipulihkan ketika aplikasi kembali dari minimize.
-- Attach preview ganda dicegah untuk mengurangi kedipan dan state OpenGL lama.
+- Tampilan dirombak ke tema **Obsidian Broadcast Console** (Mode Gelap & Mode Terang bersih) yang rapi dan seragam antara Studio, Lite, dan layar aktivasi lisensi.
+- Efek blur GPU berat (`backdrop-filter`, glow blur besar, animasi idle berulang) serta request font eksternal dihapus sehingga aplikasi terbuka instan di jaringan LAN/offline dan hemat CPU/GPU.
+- Panel **RTMP & QR Output** Studio kini memakai tab `Ingest | Output`, dan **Studio Tools** dilengkapi filter kategori (`Semua | Recording | Restream | Webcam | Android`).
 
-### NusaCast Lite
+### Android (NusaCast Live)
 
-- Nomor versi Lite tetap `1.0.0-beta`.
-- Metadata executable dan installer diperbarui ke publisher baru.
-- Paket dibangun ulang bersama runtime dashboard dan USB bridge terbaru.
-
-### Windows Studio
-
-- Nomor versi aplikasi dan installer diperbarui ke `1.8.7-beta`.
-- Metadata executable dan installer memakai publisher `A.M. Digital Media`.
-- Paket dibangun ulang bersama MediaMTX, ADB platform-tools, serta dashboard
-  Studio terbaru.
+- Tampilan viewfinder & HUD diperbarui agar lebih modern, bersih, dan tidak menutupi preview kamera.
+- Mendukung perpindahan orientasi **Portrait <-> Landscape langsung saat live** tanpa menghentikan stream (termasuk rotasi watermark dan tata letak HUD).
+- Kontrol **Exposure kamera langsung di layar** seperti kamera bawaan ponsel.
+- Perbaikan **Crop Berbagi Layar (Screen Share)** agar koordinat cropping dan tampilan overlay bekerja akurat pada output RTMP.
 
 ## SHA-256
 
 ```text
-13108FF64ADDE39608FB1C218FB6794B4170901D3274C2F3EABE16AECA26E779  NusaCast-Studio-v1.8.7-beta-Setup.exe
-A0674FEFF5D108995133BAD285F2FA62BA4A2D5A02DD435C9FC8318B6AE89271  NusaCast-Live-v1.8.7-beta.apk
-ADBF45EC2F29C429E7DDE1A77229A517C306CCC6B815099D0E989469C8246758  NusaCast-Lite-Setup.exe
+5DED1F10259AF4B5C10D20939A4CB2C548C206E65F22D6714E2E0C2CBD20B5E0  NusaCast-Studio-v1.8.8-beta-Setup.exe
+21C9771BE44D7EEB6BDEE0B10E78609A8E9D96998CE081AD0FA5C0E18D8B0FC2  NusaCast-Live-v1.8.8-beta.apk
+BEE7E1038B0D620605F5C680DE5B2B97BE7B88A3AC60AB7995E1DA5ACEBBC02F  NusaCast-Lite-Setup.exe
 ```
 
 ## Perhatian
 
-Ini adalah prerelease Beta. Installer Windows belum memakai sertifikat
-code-signing publik, dan APK Android memakai debug signing key. Tutup NusaCast
-versi lama sebelum memasang pembaruan dan lakukan pengujian sebelum produksi
-penting.
+Ini adalah prerelease Beta. Installer Windows belum memakai sertifikat code-signing publik, dan APK Android memakai debug signing key. Tutup NusaCast versi lama sebelum memasang pembaruan dan lakukan pengujian sebelum produksi penting.
